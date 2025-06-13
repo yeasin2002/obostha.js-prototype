@@ -1,1 +1,5 @@
-export * from './utils'
+export { createStore } from './core/createStore'
+export { useStore, useStoreActions } from './core/hooks'
+export { applyMiddleware, loggingMiddleware, persistMiddleware } from './middlewares'
+export type * from './types/store'
+export { combineStores, createSelector, deepEqual } from './utils/index'

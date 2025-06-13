@@ -1,8 +1,8 @@
 {
   "compilerOptions": {
-    "lib": ["es2022"],
+    "lib": ["es2022", "dom"],
     "noEmit": true,
-    "module": "Preserve",
+    "module": "ESNext",
     /* Base Options: */
     "esModuleInterop": true,
     "skipLibCheck": true,
@@ -18,12 +18,16 @@
     "noImplicitOverride": true,
     /* If transpiling with TypeScript: */
     "outDir": "dist",
-    "rootDir": "src",
     "sourceMap": true,
     /* AND if you're building for a library: */
     "declaration": true,
     /* AND if you're building for a library in a monorepo: */
-    "declarationMap": true
+    "declarationMap": true,
+    /* Module Resolution */
+    "moduleResolution": "node",
+    "allowImportingTsExtensions": true,
+    "baseUrl": ".",
+    "jsx": "react-jsx"
   },
-  "include": ["src/**/*"]
+  "include": ["src/**/*", "test/**/*", "examples/**/*", "example/src/TodoApp.tsx"]
 }
