@@ -1,5 +1,5 @@
 {
-  "name": "npm-starter",
+  "name": "obosthajs",
   "version": "1.0.1",
   "description": "Starter Template for creating NPM Packages",
   "main": "dist/index.js",
@@ -22,21 +22,21 @@
     "demo",
     "typescript"
   ],
-  "homepage": "https://github.com/yeasin2002/npm-starter",
+  "homepage": "https://github.com/yeasin2002/obosthajs",
   "bugs": {
-    "url": "https://github.com/yeasin2002/npm-starter/issues"
+    "url": "https://github.com/yeasin2002/obosthajs/issues"
   },
   "author": "Md Kawsar Islam Yeasin <mdkawsarislam2002@gmail.com> (https://yeasin2002.vercel.app/)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yeasin2002/npm-starter.git"
+    "url": "git+https://github.com/yeasin2002/obosthajs.git"
   },
   "files": [
     "dist"
   ],
   "type": "module",
   "dependencies": {
-    "@arethetypeswrong/cli": "^0.16.4",
+    "@arethetypeswrong/cli": "^0.18.2",
     "@changesets/cli": "^2.27.9",
     "@types/react": "^19.1.8",
     "husky": "^9.1.6",
