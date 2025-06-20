@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "vitest",
-    "build": "tsup",
+    "build": "rimraf dist && vite build",
     "format:write": "prettier --write .",
     "format:check": "prettier --check .",
     "check-exports": "attw --pack . --ignore-rules=cjs-resolves-to-esm",
@@ -39,6 +39,7 @@
     "@arethetypeswrong/cli": "^0.18.2",
     "@changesets/cli": "^2.27.9",
     "@types/react": "^19.1.8",
+    "@vitejs/plugin-react-swc": "^3.10.2",
     "husky": "^9.1.6",
     "lint-staged": "^16.1.0",
     "prettier": "^3.3.3",
@@ -52,6 +53,18 @@
     ".": {
       "import": "./dist/index.js",
       "default": "./dist/index.cjs"
+    },
+    "./utils": {
+      "import": "./dist/utils/index.js",
+      "default": "./dist/utils/index.cjs"
+    },
+    "./core/hooks": {
+      "import": "./dist/core/hooks.js",
+      "default": "./dist/core/hooks.cjs"
+    },
+    "./middlewares": {
+      "import": "./dist/middlewares/index.js",
+      "default": "./dist/middlewares/index.cjs"
     }
   },
   "devDependencies": {
