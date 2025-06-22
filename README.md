@@ -1,101 +1,154 @@
-# Obostha.js
+# Minimal Store
 
-A lightweight, simple, and type-safe state management library for React applications.
+A lightweight, type-safe React state management library built with `useSyncExternalStore`. Zero dependencies, minimal API, maximum performance.
 
 ## Features
 
-- 🎯 Simple and intuitive API
-- 📦 Lightweight (< 1KB gzipped)
-- 🔍 Full TypeScript support
-- 🔄 Built-in middleware system
-- 🎨 React hooks for easy integration
-- 🚀 Selector pattern for optimized renders
+- 🚀 **Minimal API** - Simple and intuitive
+- 📦 **Zero Dependencies** - Only peer dependency on React 18+
+- 🔒 **Type Safe** - Built with TypeScript
+- ⚡ **Performance** - Uses React 18's `useSyncExternalStore`
+- 🎯 **Selective Updates** - Only re-renders when selected state changes
+- 🔧 **Extensible** - Ready for middleware and plugins
 
 ## Installation
 
 ```bash
-npm install obostha
+npm install minimal-store
 # or
-yarn add obostha
+yarn add minimal-store
 # or
-bun add obostha
+pnpm add minimal-store
 ```
 
-## Basic Usage
+## Quick Start
 
-```typescript
-import { createStore, useStore } from 'obostha';
+```tsx
+import { create } from 'minimal-store'
 
 // Create a store
-const counterStore = createStore({ count: 0 });
+const useCounterStore = create((set) => ({
+  count: 0,
+  increment: () => set((state) => ({ count: state.count + 1 })),
+  decrement: () => set((state) => ({ count: state.count - 1 })),
+  reset: () => set({ count: 0 }),
+}))
 
 // Use in components
 function Counter() {
-  const count = useStore(counterStore, state => state.count);
-  const setCount = useStoreActions(counterStore);
+  const count = useCounterStore((state) => state.count)
+  const { increment, decrement, reset } = useCounterStore()
 
   return (
-    <button onClick={() => setCount(state => ({ count: state.count + 1 }))}>
-      Count: {count}
-    </button>
-  );
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={increment}>+</button>
+      <button onClick={decrement}>-</button>
+      <button onClick={reset}>Reset</button>
+    </div>
+  )
 }
 ```
 
-## Advanced Features
+## Documentation
 
-### Selectors
+### API Reference
 
-```typescript
-import { createSelector } from 'obostha';
+#### `create(stateCreator)`
 
-const selectTodoCount = createSelector((state: TodoState) =>
-  state.todos.length
-);
+Creates a store with the given state creator function.
 
-function TodoCount() {
-  const count = useStore(todoStore, selectTodoCount);
-  return <div>Total todos: {count}</div>;
+```tsx
+const useStore = create<State>((set) => ({
+  // Initial state and actions
+}))
+```
+
+**Parameters:**
+
+- `stateCreator`: Function that receives `set` and returns initial state
+
+**Returns:**
+
+- Hook function with store methods attached
+
+#### `set(partial)`
+
+Updates the store state.
+
+```tsx
+// Object update
+set({ count: 1 })
+
+// Function update
+set((state) => ({ count: state.count + 1 }))
+
+// Partial update
+set((state) => ({ count: state.count + 1 })) // other properties preserved
+```
+
+### Usage Patterns
+
+#### Selecting State
+
+```tsx
+// Select specific property
+const count = useStore((state) => state.count)
+
+// Select multiple properties
+const { count, name } = useStore((state) => ({
+  count: state.count,
+  name: state.name,
+}))
+
+// Use entire state
+const state = useStore()
+```
+
+#### External Access
+
+```tsx
+// Get current state
+const currentState = useStore.getState()
+
+// Subscribe to changes
+const unsubscribe = useStore.subscribe(() => {
+  console.log('State changed:', useStore.getState())
+})
+
+// Update from outside React
+useStore.setState({ count: 10 })
+```
+
+#### TypeScript Support
+
+```tsx
+interface CounterState {
+  count: number
+  increment: () => void
+  decrement: () => void
 }
+
+const useCounterStore = create<CounterState>((set) => ({
+  count: 0,
+  increment: () => set((state) => ({ count: state.count + 1 })),
+  decrement: () => set((state) => ({ count: state.count - 1 })),
+}))
 ```
 
-### Middleware
+## Requirements
 
-```typescript
-import { applyMiddleware, loggingMiddleware } from 'obostha'
-
-const store = applyMiddleware(createStore(initialState), [
-  loggingMiddleware,
-  persistMiddleware('my-store'),
-])
-```
-
-## Examples
-
-Check out the [examples](./examples) directory for more usage examples, including a full Todo application.
-
-## API Reference
-
-### `createStore<T>(initialState: T)`
-
-Creates a new store with the given initial state.
-
-### `useStore<T, U>(store: Store<T>, selector?: (state: T) => U)`
-
-React hook to access store state. Optionally accepts a selector for derived state.
-
-### `useStoreActions<T>(store: Store<T>)`
-
-React hook to get a function that updates store state.
-
-### `applyMiddleware<T>(store: Store<T>, middlewares: Middleware<T>[])`
-
-Applies middleware to a store.
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
+- React 18.0.0 or higher
+- TypeScript 4.5.0 or higher (optional)
 
 ## License
 
-MIT © [Your Name]
+MIT
+
+## Contributing
+
+Contributions are welcome! Please read our contributing guidelines and submit pull requests to our repository.
+
+---
+
+Built with ❤️ for the React community
