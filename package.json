@@ -39,7 +39,7 @@
     "@arethetypeswrong/cli": "^0.18.2",
     "@changesets/cli": "^2.27.9",
     "@types/react": "^19.1.8",
-    "@vitejs/plugin-react-swc": "^3.10.2",
+    "@vitejs/plugin-react-swc": "^4.0.0",
     "husky": "^9.1.6",
     "lint-staged": "^16.1.0",
     "prettier": "^3.3.3",
